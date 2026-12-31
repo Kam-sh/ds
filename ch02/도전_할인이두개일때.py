@@ -10,6 +10,10 @@ pirceClf = {"영유아":0,
             "일반":12000,
             "경로":6000}
 
+earlyBirdDiscount = 0
+birthdayDiscountValue = 1000
+birthdayFirstDiscount = True
+
 # 입력 받기
 while(True):
     # 나이의 입력이 비었거나, 0세 미만, 120 초과의 나이의 경우 재입력
@@ -56,12 +60,27 @@ else:
 
 # 기본 요금
 defaultCost = pirceClf[cAgeInfo]
-# 조조 할인 적용 여부
-discount = 0
+
+#할인 시스템
+# 조조 할인만
 if cTime >= 0 and cTime < 10:
-    discount = int(pirceClf[cAgeInfo]/10*2)
-# 최종 금액
-finalCost = int(defaultCost - discount)
+    earlyBirdDiscount = int(pirceClf[cAgeInfo]/10*2)
+    finalCost = defaultCost - earlyBirdDiscount
+# 생일 할인만
+elif birthdayDiscount:
+    finalCost = defaultCost - birthdayDiscountValue
+# 생일 할인 후 조조 할인
+elif (birthdayFirstDiscount and birthdayDiscount) and (cTime >= 0 and cTime < 10):
+    discount = (defaultCost - birthdayDiscountValue)
+    earlyBirdDiscount= int(discount/10*2)
+    finalCost = discount - earlyBirdDiscount
+# 조조 할인 후 생일 할인
+elif (not birthdayFirstDiscount and birthdayDiscount) and (cTime >= 0 and cTime < 10):
+    earlyBirdDiscount = int(pirceClf[cAgeInfo]/10*2)
+    finalCost = (defaultCost - earlyBirdDiscount) - birthdayDiscountValue
+# 기본 최종 금액
+else:
+    finalCost = defaultCost
 
 # 입장권 출력
 print("="*31)
@@ -70,7 +89,16 @@ print("-"*31)
 print(f"관람객    : {cAgeInfo} ({age}세)")
 print(f"상영 시간 : {cTime:02d}시")
 print(f"기본 요금 : {defaultCost:,}원")
-print(f"조조 할인 : -{discount:,}원")
+if birthdayDiscount and earlyBirdDiscount == 0:
+    print(f"생일 할인 : -{birthdayDiscountValue:,}원")
+elif earlyBirdDiscount != 0 and not birthdayDiscount:
+    print(f"조조 할인 : -{earlyBirdDiscount:,}원")
+elif birthdayFirstDiscount:
+    print(f"생일 할인 : -{birthdayDiscountValue:,}원")
+    print(f"조조 할인 : -{earlyBirdDiscount:,}원")
+elif not birthdayDiscountValue:
+    print(f"조조 할인 : -{earlyBirdDiscount:,}원")
+    print(f"생일 할인 : -{birthdayDiscountValue:,}원")
 print("-"*31)
 print(f"결제 금액 : {finalCost:,}원")
 print("="*31)
