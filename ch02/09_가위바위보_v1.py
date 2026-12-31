@@ -1,6 +1,5 @@
-"""챕터 02 — 가위바위보 v1: 판정 (교재 12.1)
-
-실행: python 12_가위바위보_v1.py
+"""
+챕터 02 실습9 — 가위바위보 v1: 판정 (교재 12.1)
 """
 import random
 
@@ -19,7 +18,9 @@ print("="*30)
 print("결과: ", end='')
 if uChoice == cChoice: # 빠른 재시도를 위한 무승부 우선 판단
     print("무승부")
-elif win[uChoice] == cChoice:
+# 사용자에게 입력 받은 값을 Key으로 이길 수 있는 경우의 수 value를 불러오고,
+# value는 랜덤 선택된 값과 같다면 유저가 승리
+elif win[uChoice] == cChoice: 
     print("승리")
 else:
     print("패배")
